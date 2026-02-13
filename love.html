@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Люблю тебя</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { min-height:100vh; background:linear-gradient(135deg,#ffe6f0 0%,#ffffff 70%); font-family:'Cormorant Garamond',Georgia,serif; color:#2d1b24; line-height:1.68; overflow-x:hidden; position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; }
+    body::before { content:""; position:absolute; inset:0; background:radial-gradient(circle at center,transparent 40%,rgba(0,0,0,0.08) 100%); pointer-events:none; z-index:5; }
+
+    nav {
+      position:fixed; top:0; left:0; right:0;
+      background:rgba(255,230,240,0.94);
+      backdrop-filter:blur(12px);
+      -webkit-backdrop-filter:blur(12px);
+      z-index:999;
+      padding:1.2rem 2rem;
+      box-shadow:0 6px 25px rgba(216,30,91,0.15);
+      border-bottom:1px solid rgba(216,30,91,0.08);
+    }
+    .nav-container { max-width:1200px; margin:0 auto; display:flex; justify-content:center; align-items:center; position:relative; }
+    nav ul {
+      list-style:none; display:flex; gap:2.8rem; margin:0; padding:0;
+      transition:all 0.4s ease;
+    }
+    nav a {
+      text-decoration:none; color:#5c1e38; font-size:1.2rem; font-weight:500;
+      position:relative; transition:color 0.3s ease; padding:0.4rem 0.6rem;
+    }
+    nav a:hover, nav a.active { color:#d81e5b; }
+    nav a::after {
+      content:''; position:absolute; width:0; height:2px; bottom:0; left:50%;
+      background:#d81e5b; transition:all 0.35s ease; transform:translateX(-50%);
+    }
+    nav a:hover::after, nav a.active::after { width:70%; }
+
+    .burger { display:none; flex-direction:column; gap:5px; cursor:pointer; z-index:1001; }
+    .burger span { width:28px; height:3px; background:#5c1e38; border-radius:2px; transition:all 0.4s ease; }
+    .burger.active span:nth-child(1) { transform:rotate(45deg) translate(6px,6px); }
+    .burger.active span:nth-child(2) { opacity:0; }
+    .burger.active span:nth-child(3) { transform:rotate(-45deg) translate(7px,-7px); }
+
+    .hearts { position:absolute; inset:0; pointer-events:none; overflow:hidden; z-index:1; }
+    .heart {
+      position:absolute; width:14px; height:14px;
+      background:rgba(216,30,91,0.6); transform:rotate(-45deg);
+      animation:fall linear forwards; border-radius:4px;
+    }
+    .heart::before, .heart::after {
+      content:""; position:absolute; width:14px; height:14px;
+      background:rgba(216,30,91,0.6); border-radius:50%;
+    }
+    .heart::before { top:-7px; left:0; }
+    .heart::after { left:7px; top:0; }
+    @keyframes fall {
+      0% { transform:translateY(-15vh) rotate(-45deg); opacity:0.8; }
+      100% { transform:translateY(120vh) rotate(-45deg); opacity:0; }
+    }
+
+    .container { padding:140px 20px 140px; max-width:900px; text-align:center; }
+    h1 { font-family:'Playfair Display',serif; font-size:clamp(4rem,10vw,6rem); color:#5c1e38; margin-bottom:2rem; }
+    .name { font-size:2.8rem; font-style:italic; color:#c71585; margin:2rem 0; }
+    .divider { width:140px; height:2px; background:#d81e5b; margin:2rem auto; border-radius:2px; }
+
+    footer {
+      position:fixed; bottom:0; left:0; right:0;
+      text-align:center; padding:1.5rem;
+      background:rgba(255,230,240,0.6);
+      backdrop-filter:blur(8px);
+      color:#5c1e38; font-size:1.1rem; font-style:italic;
+      opacity:0; animation:fadeIn 2s ease-out forwards 1.5s;
+      z-index:998;
+    }
+
+    .corner-text {
+      position:fixed; top:20px; right:30px;
+      color:#c71585; font-size:1.1rem; font-style:italic;
+      opacity:0.8; z-index:1000; pointer-events:none;
+    }
+
+    @keyframes fadeIn { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+    h1, .name { opacity:0; animation:fadeIn 2s ease-out forwards; }
+    h1 { animation-delay:0.4s; }
+    .name { animation-delay:1s; }
+
+    @media (max-width:768px) {
+      .burger { display:flex; }
+      nav ul {
+        position:fixed; top:0; right:-100%; width:70%; max-width:300px; height:100vh;
+        background:rgba(255,230,240,0.98); backdrop-filter:blur(12px);
+        flex-direction:column; align-items:center; justify-content:center; gap:3rem;
+        transition:right 0.5s ease; z-index:1000;
+      }
+      nav ul.active { right:0; }
+      nav a { font-size:1.4rem; padding:1rem; }
+      .container { padding-top:90px; }
+      footer { font-size:1rem; padding:1rem; }
+      .corner-text { font-size:1rem; right:15px; top:15px; }
+      h1 { font-size:4.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-container">
+      <ul id="navMenu">
+        <li><a href="index.html">Главная</a></li>
+        <li><a href="about.html">О тебе</a></li>
+        <li><a href="cards.html">Напоминания</a></li>
+        <li><a href="love.html" class="active">Люблю тебя</a></li>
+      </ul>
+      <div class="burger" id="burgerBtn">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </nav>
+
+  <div class="corner-text">От С для С</div>
+
+  <div class="hearts" id="hearts"></div>
+
+  <div class="container">
+    <h1>Бесконечно тебя люблю</h1>
+    <div class="name">· всегда твоя ·</div>
+    <div class="divider"></div>
+  </div>
+
+  <footer>
+    В комнате полной искусства, Я бы по-прежнему смотрела на тебя...
+  </footer>
+
+  <script>
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = (Math.random() * 10 + 8) + 's';
+      heart.style.animationDelay = Math.random() * 5 + 's';
+      const size = Math.random() * 0.5 + 0.6;
+      heart.style.transform = `scale(${size}) rotate(-45deg)`;
+      heart.style.opacity = Math.random() * 0.4 + 0.4;
+      document.getElementById('hearts').appendChild(heart);
+      setTimeout(() => heart.remove(), 20000);
+    }
+    setInterval(createHeart, Math.random() * 500 + 400);
+
+    // Бургер-меню
+    const burger = document.getElementById('burgerBtn');
+    const menu = document.getElementById('navMenu');
+    burger.addEventListener('click', () => {
+      burger.classList.toggle('active');
+      menu.classList.toggle('active');
+    });
+    menu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        burger.classList.remove('active');
+        menu.classList.remove('active');
+      });
+    });
+  </script>
+</body>
+</html>
